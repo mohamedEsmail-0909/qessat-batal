@@ -49,7 +49,7 @@
 
     // رابط الذكاء الاصطناعي (Cloudflare Worker). الصقه هنا بعد ما تنشره.
     // لو سيبته فاضي، البوت بيرد بالرسالة العادية من غير ذكاء اصطناعي.
-    var AI_ENDPOINT = "https://qessat-ai.hema6464640.workers.dev/";
+    var AI_ENDPOINT = "https://qessat-ai.hema6464640.workers.dev";
 
     // أقصى عدد أسئلة للذكاء الاصطناعي في الجلسة الواحدة (عشان الحصة المجانية)
     var AI_MAX = 6;
