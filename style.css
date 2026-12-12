@@ -1,920 +1,123 @@
-/* =========================
-   الأساس
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: "Tajawal", Tahoma, Arial, sans-serif;
-    background: #f7f3e8;
-    color: #252525;
-    line-height: 1.8;
-    transition: background 0.35s ease, color 0.35s ease;
-}
-
-body.menu-open {
-    overflow: hidden;
-}
-
-button,
-a {
-    font-family: inherit;
-}
-
-
-/* =========================
-   رأس الموقع
-========================= */
-
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 5000;
-
-    height: 92px;
-    padding: 10px 25px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    direction: rtl;
-
-    background: rgba(247, 243, 232, 0.97);
-    border-bottom: 1px solid #d5b45b;
-
-    transition: background 0.35s ease, border-color 0.35s ease;
-}
-
-.site-brand {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    direction: rtl;
-    white-space: nowrap;
-}
-
-.site-brand img {
-    display: block;
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-}
-
-.site-title {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.site-title h1 {
-    margin: 0;
-    color: #b88920;
-    font-size: 32px;
-    font-weight: 900;
-    line-height: 1.25;
-    text-align: center;
-}
-
-.site-title p {
-    margin: 3px 0 0;
-    color: #6f6758;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.3;
-    text-align: center;
-}
-
-body.dark .header {
-    background: #171717;
-    border-color: #5e491f;
-}
-
-body.dark .site-title p {
-    color: #bbb;
-}
-
-
-/* =========================
-   زر القائمة
-========================= */
-
-.menu-button {
-    position: absolute;
-    top: 50%;
-    right: 20px;
-    transform: translateY(-50%);
-    z-index: 5100;
-
-    width: 50px;
-    height: 50px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid #b88920;
-    border-radius: 13px;
-    background: #202020;
-    color: #f2d27a;
-
-    font-size: 38px;
-    line-height: 1;
-    cursor: pointer;
-
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-.menu-button span {
-    display: block;
-    width: 12px;
-    height: 12px;
-    font-size: 0;
-    border-left: 3px solid currentColor;
-    border-bottom: 3px solid currentColor;
-    border-radius: 2px;
-    transform: translateX(4px) rotate(45deg);
-    transition: transform 0.4s cubic-bezier(.4, .8, .2, 1);
-}
-
-body.menu-open .menu-button {
-    background: #b88920;
-    color: white;
-}
-
-body.menu-open .menu-button span {
-    transform: translateX(-4px) rotate(225deg);
-}
-
-
-/* =========================
-   القائمة الجانبية
-========================= */
-
-.side-menu {
-    position: fixed;
-    top: 92px;
-    right: 0;
-    z-index: 4500;
-
-    width: 320px;
-    height: calc(100vh - 92px);
-    padding: 25px 22px;
-    overflow-y: auto;
-
-    background: #f7f3e8;
-    border-left: 3px solid #b88920;
-    box-shadow: -10px 0 25px rgba(0, 0, 0, 0.15);
-
-    transform: translateX(100%);
-
-    transition:
-        transform 0.4s cubic-bezier(.4, .8, .2, 1),
-        background 0.35s ease,
-        border-color 0.35s ease;
-}
-
-body.menu-open .side-menu {
-    transform: translateX(0);
-}
-
-body.dark .side-menu {
-    background: #171717;
-    border-color: #d2a63c;
-}
-
-.side-menu-header {
-    padding-bottom: 18px;
-    border-bottom: 1px solid #d8c58f;
-}
-
-body.dark .side-menu-header {
-    border-color: #3d321c;
-}
-
-.side-menu-header h2 {
-    color: #4a3c18;
-    font-size: 25px;
-    font-weight: 800;
-    transition: color 0.35s ease;
-}
-
-body.dark .side-menu-header h2 {
-    color: #f4d477;
-}
-
-.side-menu-links {
-    margin-top: 25px;
-}
-
-.side-menu-links a {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    padding: 16px 18px;
-    margin-bottom: 10px;
-
-    border-radius: 14px;
-    border: 1px solid rgba(184, 137, 32, 0.2);
-    background: rgba(184, 137, 32, 0.08);
-
-    color: #3a2e12;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 700;
-    outline: none;
-
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        padding-right 0.25s ease;
-}
-
-.side-menu-links a svg {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    flex-shrink: 0;
-    fill: #b88920;
-    transition: fill 0.25s ease;
-}
-
-.side-menu-links a:hover,
-.side-menu-links a:active,
-.side-menu-links a:focus {
-    background: #b88920;
-    color: #ffffff;
-    padding-right: 25px;
-}
-
-.side-menu-links a:hover svg,
-.side-menu-links a:active svg,
-.side-menu-links a:focus svg {
-    fill: #ffffff;
-}
-
-/* الوضع الليلي */
-
-body.dark .side-menu-links a {
-    color: #f1d064;
-    background: rgba(241, 208, 100, 0.07);
-    border-color: rgba(241, 208, 100, 0.2);
-}
-
-body.dark .side-menu-links a svg {
-    fill: #f1d064;
-}
-
-body.dark .side-menu-links a:hover,
-body.dark .side-menu-links a:active,
-body.dark .side-menu-links a:focus {
-    background: #f1d064;
-    color: #171717;
-}
-
-body.dark .side-menu-links a:hover svg,
-body.dark .side-menu-links a:active svg,
-body.dark .side-menu-links a:focus svg {
-    fill: #171717;
-}
-
-
-/* =========================
-   الطبقة الخلفية
-========================= */
-
-.menu-overlay {
-    position: fixed;
-    top: 92px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 4000;
-
-    background: rgba(0, 0, 0, 0.4);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-body.menu-open .menu-overlay {
-    opacity: 1;
-    visibility: visible;
-}
-
-
-/* =========================
-   مفتاح الوضع الليلي والنهاري
-========================= */
-
-.theme-switch {
-    position: absolute;
-    left: 25px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 3100;
-
-    width: 94px;
-    height: 46px;
-    padding: 0;
-
-    border: 2px solid #b88920;
-    border-radius: 30px;
-    background: #252525;
-
-    cursor: pointer;
-    overflow: hidden;
-    outline: none;
-}
-
-.switch-icon {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 1;
-
-    width: 38px;
-    height: 38px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.sun-icon {
-    left: 4px;
-}
-
-.moon-icon {
-    right: 4px;
-}
-
-.switch-icon svg {
-    width: 21px;
-    height: 21px;
-    fill: none;
-    stroke: #f1d064;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.switch-circle {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    z-index: 3;
-
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #f1d064;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-
-    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s ease;
-}
-
-.switch-circle svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: #000;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.active-sun {
-    display: block;
-}
-
-.active-moon {
-    display: none;
-}
-
-body.dark .switch-circle {
-    left: 50px;
-}
-
-body.dark .active-sun {
-    display: none;
-}
-
-body.dark .active-moon {
-    display: block;
-}
-
-
-/* =========================
-   المقدمة (Hero)
-========================= */
-
-.hero {
-    min-height: 430px;
-    padding: 60px 20px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    direction: rtl;
-    text-align: center;
-
-    background:
-        linear-gradient(
-            rgba(30, 25, 17, 0.78),
-            rgba(30, 25, 17, 0.86)
-        ),
-        radial-gradient(
-            circle at center,
-            #80652b,
-            #171511
-        );
-}
-
-.hero-content {
-    max-width: 750px;
-}
-
-.hero-label {
-    display: inline-block;
-    margin-bottom: 12px;
-    padding: 5px 17px;
-
-    border: 1px solid #d9b954;
-    border-radius: 30px;
-
-    color: #f1d064;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.5;
-    text-align: center;
-}
-
-.hero h2 {
-    margin: 0 0 15px;
-    color: #f4d477;
-    font-size: 52px;
-    font-weight: 900;
-    line-height: 1.4;
-    text-align: center;
-}
-
-.hero p {
-    max-width: 750px;
-    margin: 0 auto 25px;
-    color: #fff;
-    font-size: 21px;
-    line-height: 2;
-    text-align: center;
-}
-
-.hero-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    margin: 0 auto;
-    padding: 11px 28px;
-
-    background: #b88920;
-    color: white;
-    text-decoration: none;
-    border-radius: 9px;
-    font-weight: 800;
-
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.hero-button:hover {
-    background: #d2a63c;
-    transform: translateY(-2px);
-}
-
-
-/* =========================
-   الأقسام
-========================= */
-
-.section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 75px 25px;
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-
-    margin-bottom: 12px;
-
-    direction: rtl;
-    text-align: center;
-}
-
-.section-heading > div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.section-heading h2 {
-    margin: 0;
-    color: #b88920;
-    font-size: 34px;
-    font-weight: 900;
-    line-height: 1.5;
-    text-align: center;
-}
-
-.section-heading p {
-    margin: 4px 0 0;
-    text-align: center;
-}
-
-.section-line {
-    width: 55px;
-    height: 2px;
-    background: #b88920;
-}
-
-.section-intro {
-    margin-bottom: 38px;
-    color: #666;
-    font-size: 16px;
-    text-align: center;
-}
-
-body.dark .section-intro {
-    color: #aaa;
-}
-
-
-/* =========================
-   كروت الحلقات
-========================= */
-
-.stories {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 25px;
-}
-
-.story-card {
-    overflow: hidden;
-
-    background: #fffdf6;
-    border: 1px solid #ead9a8;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.35s ease,
-        border-color 0.35s ease;
-}
-
-.story-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.13);
-}
-
-.story-content {
-    padding: 20px;
-}
-
-.story-category {
-    display: inline-block;
-    margin-bottom: 8px;
-    color: #a77b19;
-    font-size: 14px;
-    font-weight: 800;
-    text-align: center;
-}
-
-.story-card h3 {
-    margin: 5px 0 17px;
-    color: #292929;
-    font-size: 21px;
-    font-weight: 800;
-}
-
-.episode-description {
-    margin: 0 0 20px;
-    color: #666;
-    line-height: 1.9;
-}
-
-.story-button {
-    display: inline-block;
-    align-self: flex-start;
-
-    padding: 9px 20px;
-
-    background: #b88920;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 800;
-
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.story-button:hover {
-    background: #d2a63c;
-    transform: translateY(-2px);
-}
-
-body.dark .story-card {
-    background: #1d1d1d;
-    border-color: #3d321c;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-}
-
-body.dark .story-card h3 {
-    color: #eee;
-}
-
-body.dark .episode-description {
-    color: #aaa;
-}
-
-
-/* الكروت في الصفحة الرئيسية (أحدث / السابقة) وفي صفحات الحلقات */
-
-.previous-section .stories,
-#episodes .stories {
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-#episodes .stories {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.previous-section .story-card,
-#episodes .story-card {
-    width: 100%;
-    text-align: center;
-}
-
-.previous-section .story-content,
-#episodes .story-content {
-    padding: 30px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.previous-section .story-card h3,
-#episodes .story-card h3 {
-    margin: 8px 0 10px;
-    font-size: 25px;
-    line-height: 1.7;
-    text-align: center;
-}
-
-.previous-section .story-button,
-#episodes .story-button {
-    align-self: center;
-}
-
-
-/* =========================
-   الفوتر
-========================= */
-
-.footer {
-    padding: 50px 20px 30px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    direction: rtl;
-    text-align: center;
-
-    background: #1c1c1c;
-    color: white;
-    border-top: 3px solid #b88920;
-}
-
-.footer-logo {
-    display: block;
-    width: 70px;
-    height: 70px;
-    object-fit: contain;
-    margin-bottom: 12px;
-}
-
-.footer h2 {
-    margin-bottom: 4px;
-    color: #f2d27a;
-    font-size: 27px;
-}
-
-.footer p {
-    margin: 0 0 15px;
-    color: #ccc;
-    text-align: center;
-}
-
-.social-links {
-    margin: 25px 0;
-}
-
-.social-links a {
-    display: inline-block;
-    margin: 5px;
-    padding: 8px 20px;
-
-    color: white;
-    text-decoration: none;
-    border: 1px solid #b88920;
-    border-radius: 7px;
-
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.social-links a:hover {
-    background: #b88920;
-    color: white;
-}
-
-.footer .copyright {
-    margin: 25px 0 0;
-    font-size: 14px;
-}
-
-
-/* =========================
-   الوضع الليلي - الأساس
-========================= */
-
-body.dark {
-    background: #111;
-    color: #eee;
-}
-
-
-/* =========================
-   الموبايل
-========================= */
-
-@media (max-width: 700px) {
-
-    .header {
-        height: 82px;
-        padding: 8px 12px;
-    }
-
-    .site-brand {
-        gap: 5px;
-    }
-
-    .site-brand img {
-        width: 43px;
-        height: 43px;
-    }
-
-    .site-title h1 {
-        font-size: 20px;
-    }
-
-    .site-title p {
-        font-size: 9px;
-    }
-
-    .menu-button {
-        right: 12px;
-        width: 42px;
-        height: 42px;
-        font-size: 34px;
-    }
-
-    .theme-switch {
-        left: 12px;
-        width: 70px;
-        height: 38px;
-    }
-
-    .switch-icon {
-        width: 30px;
-        height: 30px;
-    }
-
-    .switch-icon svg,
-    .switch-circle svg {
-        width: 17px;
-        height: 17px;
-    }
-
-    .switch-circle {
-        width: 30px;
-        height: 30px;
-    }
-
-    body.dark .switch-circle {
-        left: 34px;
-    }
-
-    .side-menu {
-        top: 82px;
-        width: 285px;
-        height: calc(100vh - 82px);
-    }
-
-    .menu-overlay {
-        top: 82px;
-    }
-
-    .side-menu-header h2 {
-        font-size: 22px;
-    }
-
-    .side-menu-links a {
-        font-size: 17px;
-    }
-
-    .hero {
-        min-height: 350px;
-        padding: 45px 18px;
-    }
-
-    .hero-label {
-        margin-bottom: 8px;
-    }
-
-    .hero h2 {
-        font-size: 38px;
-        line-height: 1.5;
-    }
-
-    .hero p {
-        font-size: 17px;
-        line-height: 1.9;
-    }
-
-    .section {
-        padding: 55px 18px;
-    }
-
-    .section-heading h2 {
-        font-size: 27px;
-    }
-
-    .section-line {
-        width: 35px;
-    }
-
-    .stories {
-        grid-template-columns: 1fr;
-    }
-
-    .previous-section .story-content,
-    #episodes .story-content {
-        padding: 24px 18px;
-    }
-
-    .previous-section .story-card h3,
-    #episodes .story-card h3 {
-        font-size: 21px;
-    }
-}
+/* قصة بطل - التصميم الجديد (أخضر غامق + دهبي) - الليلي والنهاري بنفس مفتاح الموقع */
+@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap");
+
+body{--bg:#f5ecd9;--card:#fffaf0;--line:#dccfae;--gold:#8a5a12;--tx:#17352b;--mu:#4f6359;--on:#fffaf0;--deep:#17352b;--shadow:0 10px 28px rgba(23,53,43,.12)}
+body.dark{--bg:#0b1914;--card:#122620;--line:#24433a;--gold:#e0b85a;--tx:#f4ecd8;--mu:#a9b8ae;--on:#0b1914;--deep:#0b1914;--shadow:0 10px 28px rgba(0,0,0,.4)}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;transition:background .35s,color .35s}
+body.menu-open{overflow:hidden}
+button,a{font-family:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* الرأس */
+.header{position:sticky;top:0;z-index:5000;height:88px;padding:10px 24px;display:flex;align-items:center;justify-content:center;direction:rtl;background:var(--bg);border-bottom:1px solid var(--line);transition:background .35s,border-color .35s}
+.site-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;direction:rtl;white-space:nowrap}
+.site-brand img{display:block;width:60px;height:60px;object-fit:contain}
+.site-title{display:flex;flex-direction:column;align-items:center;text-align:center}
+.site-title h1{font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:34px;font-weight:700;line-height:1.2}
+.site-title p{margin-top:2px;color:var(--mu);font-size:13px;font-weight:500;line-height:1.3}
+
+/* زر القائمة */
+.menu-button{position:absolute;top:50%;right:20px;transform:translateY(-50%);z-index:5100;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--gold);cursor:pointer;transition:background .3s,color .3s}
+.menu-button span{display:block;width:12px;height:12px;font-size:0;border-left:3px solid currentColor;border-bottom:3px solid currentColor;border-radius:2px;transform:translateX(4px) rotate(45deg);transition:transform .4s cubic-bezier(.4,.8,.2,1)}
+body.menu-open .menu-button{background:var(--gold);color:var(--on)}
+body.menu-open .menu-button span{transform:translateX(-4px) rotate(225deg)}
+
+/* القائمة الجانبية */
+.side-menu{position:fixed;top:88px;right:0;z-index:4500;width:320px;height:calc(100vh - 88px);padding:24px 20px;overflow-y:auto;background:var(--bg);border-left:2px solid var(--gold);box-shadow:-10px 0 28px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .4s cubic-bezier(.4,.8,.2,1),background .35s}
+body.menu-open .side-menu{transform:translateX(0)}
+.side-menu-header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.side-menu-header h2{font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:28px;font-weight:700}
+.side-menu-links{margin-top:22px}
+.side-menu-links a{display:flex;align-items:center;gap:16px;min-height:52px;padding:14px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none;font-size:18px;font-weight:700;transition:background .25s,color .25s,padding-right .25s}
+.side-menu-links a svg{width:24px;height:24px;min-width:24px;fill:var(--gold);transition:fill .25s}
+.side-menu-links a:hover,.side-menu-links a:active,.side-menu-links a:focus{background:var(--gold);color:var(--on);padding-right:24px}
+.side-menu-links a:hover svg,.side-menu-links a:active svg,.side-menu-links a:focus svg{fill:var(--on)}
+.menu-overlay{position:fixed;top:88px;left:0;right:0;bottom:0;z-index:4000;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+body.menu-open .menu-overlay{opacity:1;visibility:visible}
+
+/* مفتاح الليلي والنهاري */
+.theme-switch{position:absolute;left:24px;top:50%;transform:translateY(-50%);z-index:3100;width:94px;height:46px;padding:0;border:1.5px solid var(--line);border-radius:30px;background:var(--card);cursor:pointer;overflow:hidden}
+.switch-icon{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.sun-icon{left:4px}.moon-icon{right:4px}
+.switch-icon svg{width:21px;height:21px;fill:none;stroke:var(--mu);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.switch-circle{position:absolute;top:3px;left:3px;z-index:3;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.3);transition:left .4s cubic-bezier(.4,0,.2,1),background .35s}
+.switch-circle svg{width:20px;height:20px;fill:none;stroke:var(--on);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.active-sun{display:block}.active-moon{display:none}
+body.dark .switch-circle{left:49px}
+body.dark .active-sun{display:none}
+body.dark .active-moon{display:block}
+
+/* المقدمة */
+.hero{min-height:440px;padding:64px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:rtl;text-align:center;background:linear-gradient(180deg,transparent 55%,var(--bg)),repeating-conic-gradient(from 45deg,var(--line) 0 25%,transparent 0 50%) 0 0/44px 44px,var(--bg);border-bottom:1px solid var(--line)}
+.hero-content{max-width:760px}
+.hero-label{display:inline-block;margin-bottom:14px;padding:5px 18px;border:1.5px solid var(--gold);border-radius:30px;color:var(--gold);font-size:15px;font-weight:700;background:var(--bg)}
+.hero h2{margin:0 0 16px;font-family:"Aref Ruqaa",serif;color:var(--tx);font-size:68px;font-weight:700;line-height:1.3}
+.hero p{max-width:700px;margin:0 auto 28px;color:var(--mu);font-size:20px;line-height:2}
+.hero-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;background:var(--gold);color:var(--on);text-decoration:none;border-radius:999px;font-weight:800;font-size:17px;transition:transform .2s,filter .2s}
+.hero-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+/* الأقسام */
+.section{max-width:1100px;margin:0 auto;padding:64px 24px}
+.section-heading{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:26px;direction:rtl;text-align:center}
+.section-heading>div{display:flex;flex-direction:column;align-items:center}
+.section-heading h2{margin:0;font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:40px;font-weight:700;line-height:1.5}
+.section-heading p{margin:2px 0 0;color:var(--mu)}
+.section-line{width:56px;height:2px;background:var(--gold);opacity:.7}
+.section-intro{margin-bottom:34px;color:var(--mu);font-size:16px;text-align:center}
+
+/* كروت الحلقات */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.story-card{overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,background .35s,border-color .35s}
+.story-card:hover{transform:translateY(-4px)}
+.story-content{padding:22px}
+.story-category{display:inline-block;margin-bottom:6px;color:var(--gold);font-size:14px;font-weight:800}
+.story-card h3{margin:4px 0 14px;color:var(--tx);font-size:22px;font-weight:800;line-height:1.6}
+.episode-description{margin:0 0 20px;color:var(--mu);line-height:1.9}
+.story-button{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1.5px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;font-weight:800;transition:background .2s,color .2s,transform .2s}
+.story-button:hover{background:var(--gold);color:var(--on);transform:translateY(-2px)}
+.previous-section .stories,#episodes .stories{max-width:850px;margin:0 auto}
+#episodes .stories{display:flex;flex-direction:column;gap:20px}
+.previous-section .story-card,#episodes .story-card{width:100%;text-align:center}
+.previous-section .story-content,#episodes .story-content{padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.previous-section .story-card h3,#episodes .story-card h3{margin:8px 0 10px;font-size:26px;line-height:1.7}
+
+/* الفوتر */
+.footer{padding:52px 20px 30px;display:flex;flex-direction:column;align-items:center;direction:rtl;text-align:center;background:var(--deep);color:#f4ecd8;border-top:3px solid var(--gold)}
+body:not(.dark) .footer{--gold:#e0b85a}
+.footer-logo{display:block;width:70px;height:70px;object-fit:contain;margin-bottom:12px}
+.footer h2{margin-bottom:4px;font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:32px;font-weight:700}
+.footer p{margin:0 0 14px;color:#c9d3cb}
+.social-links{margin:22px 0}
+.social-links a{display:inline-flex;align-items:center;min-height:44px;margin:5px;padding:0 22px;color:#f4ecd8;text-decoration:none;border:1px solid var(--gold);border-radius:999px;transition:background .2s,color .2s}
+.social-links a:hover{background:var(--gold);color:#0b1914}
+.footer .copyright{margin:22px 0 0;font-size:14px}
+
+/* الموبايل */
+@media (max-width:700px){
+.header{height:76px;padding:8px 12px}
+.site-brand{gap:6px}
+.site-brand img{width:42px;height:42px}
+.site-title h1{font-size:22px}
+.site-title p{font-size:9px}
+.menu-button{right:12px;width:42px;height:42px}
+.theme-switch{left:12px;width:70px;height:38px}
+.switch-icon{width:30px;height:30px}
+.switch-icon svg,.switch-circle svg{width:17px;height:17px}
+.switch-circle{top:2px;left:2px;width:30px;height:30px}
+body.dark .switch-circle{left:34px}
+.side-menu{top:76px;width:285px;height:calc(100vh - 76px)}
+.menu-overlay{top:76px}
+.hero{min-height:360px;padding:44px 18px}
+.hero h2{font-size:44px}
+.hero p{font-size:17px}
+.section{padding:44px 18px}
+.section-heading h2{font-size:32px}
+.section-line{width:30px}
+.previous-section .story-content,#episodes .story-content{padding:22px}
+.previous-section .story-card h3,#episodes .story-card h3{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
