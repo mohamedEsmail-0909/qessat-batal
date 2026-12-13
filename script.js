@@ -25,6 +25,18 @@ function writeStorage(key, value) {
 
 const menuButton = document.getElementById("menu-button");
 const menuOverlay = document.getElementById("menu-overlay");
+// إضافة رابط الألعاب في القائمة (في كل الصفحات تلقائي)
+(function () {
+    var nav = document.querySelector(".side-menu-links");
+
+    if (nav && !nav.querySelector('a[href="games.html"]')) {
+        var link = document.createElement("a");
+        link.href = "games.html";
+        link.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zM11 13H9v2H7v-2H5v-2h2V9h2v2h2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg><strong>الألعاب</strong>';
+        nav.appendChild(link);
+    }
+})();
+
 const sideMenuLinks = document.querySelectorAll(".side-menu-links a");
 
 function closeMenu() {
