@@ -5,7 +5,7 @@
 
     var KEY = "qb-player-v1", PER = 4, C = 276.46;
     var LV = [["easy", "سهل", "للصغار"], ["medium", "متوسط", "للجميع"], ["hard", "صعب", "للأبطال"]];
-    var SOON = [["لعبة 3D", "مغامرة ثلاثية الأبعاد"]];
+    var SOON = [];
     var p = load(), pick = "boy", timer = null, run = null;
     var Q = window.QBG = { root: root, LV: LV, games: [], play: {}, acts: {}, cleanup: null };
 

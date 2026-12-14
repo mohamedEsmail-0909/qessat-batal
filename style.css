@@ -196,3 +196,13 @@ body.dark .switch-circle{left:34px}
 .gm-key.gm-ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
 .gm-key.gm-no{background:#b3402f;border-color:#b3402f;color:#fff;opacity:.7}
 @media (prefers-reduced-motion:reduce){.gm-in,.gm-rf{transition:none}.gm-spin,.gm-pop,.gm-mc.gm-done .gm-fr{animation:none;opacity:1}}
+
+/* لعبة الـ3D */
+.g3-wrap{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1.5px solid var(--gold);background:#000}
+.g3-wrap canvas{display:block;width:100%;height:100%;touch-action:none}
+.g3-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;padding:20px;text-align:center}
+.g3-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;direction:ltr}
+.g3-o{padding:8px 6px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-weight:800;font-size:15px;line-height:1.4;background:var(--bg);direction:rtl;transition:background .2s,color .2s}
+.g3-o.on{border-color:var(--gold);background:var(--gold);color:var(--on)}
+.g3-ctl{display:flex;gap:12px;justify-content:center;margin-top:12px;direction:ltr}
+@media (max-width:700px){.g3-wrap{aspect-ratio:3/4}.g3-o{font-size:13px}}
